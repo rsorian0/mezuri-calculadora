@@ -3,7 +3,8 @@ import { Kpi, Line, MarginPill, RevenueBar } from './Breakdown.jsx'
 import Step from './Step.jsx'
 
 export default function Results({ s, r }) {
-  const fees = r.fee + r.tax + r.coop
+  const fees = r.fee + r.ops + r.tax + r.coop
+  const feeDesc = [r.payPct > 0 && fmtP(r.payPct), r.payFix > 0 && brl(r.payFix) + ' por cobrança'].filter(Boolean).join(' + ')
   return (
     <div className="card">
       <Step
@@ -26,7 +27,8 @@ export default function Results({ s, r }) {
           {r.gb > 0 && <Line label={`Armazenamento extra (${r.gb} GB × ${brl(s.gbPrice)})`} value={brl(r.gbValue)} />}
           {r.annual && r.discount > 0 && <Line label={`Desconto do plano anual (${fmtP(s.disc)})`} value={brl(r.discount)} minus />}
           <Line label={`Storage (${s.gbInc + r.gb} GB)`} value={brl(r.sto)} minus />
-          <Line label={`Taxa de pagamento (${s.payM.label.replace(' · ', ', ')}, ${s.payM.fixed ? brl(s.payRate) + ' por boleto' : fmtP(s.payRate)})`} value={brl(r.fee)} minus />
+          <Line label={`Taxa Asaas (${s.payM.label.replace(' · ', ', ')}: ${feeDesc}${r.annual ? ', cobrança anual' : ''})`} value={brl(r.fee)} minus />
+          {r.ops > 0 && <Line label={`Nota fiscal (${brl(s.nf)}) e notificações (${brl(s.notif)}) por cobrança`} value={brl(r.ops)} minus />}
           <Line label={`Impostos (ISS ${fmtP(s.iss)} + PIS ${fmtP(s.pis)} + COFINS ${fmtP(s.cofins)})`} value={brl(r.tax)} minus />
           {s.coop > 0 && <Line label={`Cooperativa (${fmtP(s.coop)})`} value={brl(r.coop)} minus />}
           <Line label="Contribuição (antes do custo fixo)" value={brl(r.contrib)} className="sep" />

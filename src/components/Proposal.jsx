@@ -18,7 +18,6 @@ const MODALIDADES = [
   { id: 'ambos', label: 'Mensal e anual' },
   { id: 'mensal', label: 'Mensal' },
   { id: 'anual', label: 'Anual' },
-  { id: 'anual12', label: 'Anual parcelado em 12x' },
 ]
 
 // (82) 99999-9999 / (82) 3333-3333
@@ -118,8 +117,8 @@ export default function Proposal({ s, rM, rA, mod, onMod, discValue, onDisc, onP
         <TextField {...f('validade')} label="Validade" small="dias" type="number" inputMode="numeric" placeholder="15" />
         <div className="field full">
           <label htmlFor="pay">Forma de pagamento</label>
-          <select id="pay" value={s.pay} onChange={(e) => onPay(e.target.value)} disabled={s.payM.annualOnly}>
-            {(s.payM.annualOnly ? PAY.filter((m) => m.annualOnly) : PAY.filter((m) => !m.annualOnly)).map((m) => (
+          <select id="pay" value={s.pay} onChange={(e) => onPay(e.target.value)}>
+            {PAY.map((m) => (
               <option key={m.id} value={m.id}>{m.label}</option>
             ))}
           </select>
@@ -134,7 +133,7 @@ export default function Proposal({ s, rM, rA, mod, onMod, discValue, onDisc, onP
             <span className="prop-sum-l">Plano de {plural(r.users, 'usuário', 'usuários')} · {s.gbInc + r.gb} GB</span>
             <div className="opts">
               {(mod === 'mensal' || mod === 'ambos') && <div><span>Mensal</span><strong>{brl(rM.price)}</strong></div>}
-              {mod !== 'mensal' && <div><span>{mod === 'anual12' ? 'Anual em 12x' : 'Anual'} · −{s.disc.toLocaleString('pt-BR')}%</span><strong>{brl(rA.price)}</strong></div>}
+              {mod !== 'mensal' && <div><span>Anual · −{s.disc.toLocaleString('pt-BR')}%</span><strong>{brl(rA.price)}</strong></div>}
             </div>
           </div>
           <button className="btn btn-primary btn-lg" type="submit" disabled={busy}>

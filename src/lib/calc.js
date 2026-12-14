@@ -14,29 +14,34 @@ export const DEFAULTS = {
   mail: 112,  // e-mail / mês
   sto: 0.6,   // storage US$ / escritório / mês
   fx: 5.6,    // câmbio R$ por US$
-  pay: 'c30', // forma de pagamento da proposta
-  mod: 'ambos', // modalidade da proposta: ambos | mensal | anual | anual12
-  feePix: 0.99,  // % Pix
-  feeC30: 3.99,  // % cartão de crédito 1x, recebendo em 30 dias
-  feeC14: 4.48,  // % cartão de crédito 1x, recebendo em 14 dias
-  feeC0: 4.98,   // % cartão de crédito 1x, recebendo na hora
-  feeC12: 21.27, // % cartão 12x sem juros para o cliente (17,28% + 3,99%), só no anual
-  feeBol: 3.99,  // R$ por boleto (valor fixo)
+  pay: 'pix', // forma de pagamento da proposta
+  mod: 'ambos', // modalidade da proposta: ambos | mensal | anual
+  // Taxas do Asaas (tabela padrão de 14/12/2026; os 3 primeiros meses têm preço promocional)
+  feePix: 1.99,   // R$ por Pix recebido (promo: R$ 0,99)
+  feeC: 2.99,     // % cartão de crédito à vista (promo: 1,99%)
+  feeCFix: 0.49,  // R$ por transação de cartão
+  feeAnt: 1.25,   // % ao mês para antecipar cartão à vista
+  nf: 0.49,       // R$ por nota fiscal emitida automaticamente
+  notif: 0.99,    // R$ por cobrança paga (pacote de notificações por e-mail e SMS)
   iss: 2,     // ISS % (definido em 12/11/2026)
   pis: 0.65,  // PIS % (definido em 12/11/2026)
   cofins: 3,  // COFINS % (definido em 12/11/2026)
   coop: 5,    // % da cooperativa sobre a venda (definido em 12/11/2026)
 }
 
-// Formas de pagamento: key = parâmetro com a taxa; fixed = taxa em reais por cobrança
+// Formas de pagamento aceitas (Asaas): só Pix ou cartão de crédito em 1x (sem boleto e sem parcelamento)
+// pct = taxa percentual; fix = taxa em reais por cobrança; ant = meses de antecipação (feeAnt ao mês)
 export const PAY = [
-  { id: 'c30', key: 'feeC30', label: 'Cartão de crédito · recebe em 30 dias', client: 'Cartão de crédito' },
-  { id: 'c14', key: 'feeC14', label: 'Cartão de crédito · recebe em 14 dias', client: 'Cartão de crédito' },
-  { id: 'c0', key: 'feeC0', label: 'Cartão de crédito · recebe na hora', client: 'Cartão de crédito' },
-  { id: 'c12', key: 'feeC12', label: 'Cartão de crédito · 12x sem juros', client: 'Cartão de crédito em até 12x sem juros', annualOnly: true },
-  { id: 'pix', key: 'feePix', label: 'Pix', client: 'Pix' },
-  { id: 'bol', key: 'feeBol', label: 'Boleto', client: 'Boleto bancário', fixed: true },
+  { id: 'pix', label: 'Pix', client: 'Pix', fix: 'feePix' },
+  { id: 'c30', label: 'Cartão de crédito 1x · recebe em cerca de 30 dias', client: 'Cartão de crédito à vista (1x)', pct: 'feeC', fix: 'feeCFix' },
+  { id: 'c0', label: 'Cartão de crédito 1x · antecipado (2 dias úteis)', client: 'Cartão de crédito à vista (1x)', pct: 'feeC', fix: 'feeCFix', ant: 1, antKey: 'feeAnt' },
 ]
+
+// Taxa de uma forma: percentual total (taxa + antecipação) e valor fixo por cobrança
+export const payCost = (m, s) => ({
+  pct: (m.pct ? s[m.pct] : 0) + (m.ant ? m.ant * s[m.antKey] : 0),
+  fix: m.fix ? s[m.fix] : 0,
+})
 
 const brlFmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
 const brl0Fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })
@@ -53,11 +58,11 @@ const pos = (v) => (Number.isFinite(v) && v >= 0 ? v : 0)
 export function normalize(raw) {
   const s = {}
   for (const k of Object.keys(DEFAULTS)) if (k !== 'pay' && k !== 'mod') s[k] = pos(parseFloat(raw[k]))
-  s.mod = ['ambos', 'mensal', 'anual', 'anual12'].includes(raw.mod) ? raw.mod : 'ambos'
-  // anual parcelado em 12x usa a taxa do cartão 12x; as demais modalidades usam a forma escolhida
-  s.payM = s.mod === 'anual12' ? PAY.find((m) => m.annualOnly) : PAY.find((m) => m.id === raw.pay && !m.annualOnly) || PAY[0]
+  s.mod = ['ambos', 'mensal', 'anual'].includes(raw.mod) ? raw.mod : 'ambos'
+  s.payM = PAY.find((m) => m.id === raw.pay) || PAY[0]
   s.pay = s.payM.id
-  s.payRate = s[s.payM.key] // % ou R$ (boleto)
+  s.payC = payCost(s.payM, s)
+  s.ops = s.nf + s.notif // nota fiscal + notificações, por cobrança
   s.ux = Math.max(0, Math.round(s.ux))
   s.share = Math.max(1, Math.round(s.share))
   s.inc = Math.round(s.inc)
@@ -85,12 +90,14 @@ export function plan(users, s, annual = false) {
   const list = ticket(users, s, gb)
   const price = annual ? round2(list * (1 - Math.min(s.disc, 100) / 100)) : list
   const sto = storageCost(s, gb)
-  // boleto: valor fixo por cobrança (no anual, uma cobrança por ano = 1/12 ao mês)
-  const rate = s.payM.annualOnly && !annual ? s.feeC30 : s.payRate // 12x só vale no anual
-  const fee = s.payM.fixed ? (annual ? s.payRate / 12 : s.payRate) : (price * rate) / 100
+  // no anual há uma cobrança por ano (Pix ou cartão 1x): valores fixos ÷ 12
+  const pc = s.payC
+  const perMonth = annual ? 1 / 12 : 1
+  const fee = (price * pc.pct) / 100 + pc.fix * perMonth
+  const ops = s.ops * perMonth
   const tax = (price * s.tax) / 100
   const coop = (price * s.coop) / 100
-  const contrib = price - sto - fee - tax - coop
+  const contrib = price - sto - fee - ops - tax - coop
   const fixShare = s.fix / s.share // parcela proporcional do custo fixo por cliente
   const pro = contrib - fixShare
   return {
@@ -104,11 +111,14 @@ export function plan(users, s, annual = false) {
     gbValue: gb * s.gbPrice,
     sto,
     fee,
+    payPct: pc.pct,
+    payFix: pc.fix,
+    ops,
     tax,
     coop,
     contrib,
     fixShare,
-    cost: sto + fee + tax + coop + fixShare,
+    cost: sto + fee + ops + tax + coop + fixShare,
     pro,
     breakeven: contrib > 0 ? Math.ceil(s.fix / contrib - 1e-9) : null, // clientes para cobrir o custo fixo
     margin: price > 0 ? pro / price : NaN,

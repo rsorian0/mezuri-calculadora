@@ -38,7 +38,8 @@ src/
 - Usuário extra: R$ 20/mês (decidido em 12/11/2026)
 - GB extra: preço por GB definido direto nos parâmetros (padrão US$ 0,036 por GB/mês, convertido pelo câmbio); o custo do GB (US$ 0,60 ÷ 50 GB × câmbio) aparece como referência
 - Custo fixo: domínio R$ 3 + servidor R$ 42 + e-mail R$ 112 = R$ 157/mês
-- Taxa de pagamento por forma (tabela do link de pagamento do Mercado Pago): cartão 3,99% (30 dias), 4,48% (14 dias), 4,98% (na hora), Pix 0,99% e boleto R$ 3,99 fixo. A forma é escolhida na proposta e alimenta o cálculo do lucro. Cartão 12x sem juros (modalidade anual parcelado em 12x): 21,27% (17,28% de parcelamento + 3,99%)
+- Recebimento pelo Asaas, na conta da cooperativa (desde 14/12/2026; antes era Mercado Pago). Formas aceitas: só Pix ou cartão de crédito em 1x (sem boleto e sem parcelamento). Tabela padrão: Pix R$ 1,99 por cobrança paga; cartão 1x 2,99% + R$ 0,49; antecipação do cartão 1,25% a.m. Nos 3 primeiros meses a conta tem preço promocional (Pix R$ 0,99, cartão 1,99%). As taxas do contrato ficam na conta Asaas.
+- Cada cobrança paga também custa a nota fiscal automática (R$ 0,49) e o pacote de notificações por e-mail e SMS (R$ 0,99). No plano anual há uma cobrança por ano, então os valores fixos são divididos por 12.
 - Desconto do plano anual: 5% (editável)
 - Impostos por venda: ISS 2%, PIS 0,65% e COFINS 3% (total 5,65%)
 - Cooperativa: 5% retidos sobre cada venda (parâmetro editável)
@@ -48,8 +49,8 @@ O PDF mostra ao cliente só preço e condições, nunca custos ou margem.
 
 ## Parâmetros salvos
 
-"Salvar parâmetros" grava os valores no navegador (localStorage, chave `mezuri-calculadora-params`). Cada navegador/máquina tem o seu. Usuários e GB extras são da proposta e não são salvos. "Restaurar valores do estudo" apaga o salvo.
+"Salvar parâmetros" grava os valores no navegador (localStorage, chave `mezuri-calculadora-params-v2`; os parâmetros salvos na versão anterior são aproveitados, menos as taxas de pagamento). Cada navegador/máquina tem o seu. Usuários e GB extras são da proposta e não são salvos. "Restaurar valores do estudo" apaga o salvo.
 
 ## Plano anual
 
-Na seção "Proposta para o cliente", escolha a modalidade: mensal e anual, mensal, anual ou anual parcelado em 12x. O PDF mostra só o que foi escolhido, e o preço, o resultado e o lucro da tela seguem a escolha (nas modalidades anuais, o resultado é o do plano anual). Nas modalidades com anual aparece o campo "Desconto no plano anual" (padrão 5%), que reduz a mensalidade no contrato de 12 meses. No anual em 12x a forma de pagamento é fixa em cartão de crédito 12x sem juros.
+Na seção "Proposta para o cliente", escolha a modalidade: mensal e anual, mensal ou anual. O PDF mostra só o que foi escolhido, e o preço, o resultado e o lucro da tela seguem a escolha (nas modalidades anuais, o resultado é o do plano anual). Nas modalidades com anual aparece o campo "Desconto no plano anual" (padrão 5%), que reduz a mensalidade no contrato de 12 meses. O anual é cobrado de uma vez, por Pix ou cartão 1x.

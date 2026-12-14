@@ -20,7 +20,7 @@ export default function App() {
   const rM = plan(s.users, s, false)
   const rA = plan(s.users, s, true)
   const mod = s.mod
-  const rSel = mod === 'anual' || mod === 'anual12' ? rA : rM // resultado mostrado: mensal, ou anual nas modalidades anuais
+  const rSel = mod === 'anual' ? rA : rM // resultado mostrado: mensal, ou anual na modalidade anual
   const mezuriLogo = useRef(null)
   const kunlatekLogo = useRef(null)
 

@@ -56,22 +56,26 @@ export default function Params({ raw, s, onChange, saveState, onSave, onDiscard,
         </div>
       </Group>
 
-      <Group title="Custos variáveis" summary="Storage e taxas">
+      <Group title="Storage" summary={`US$ ${s.sto.toLocaleString('pt-BR')}/escritório`}>
         <div className="row2">
           <NumberField {...f('sto')} label="Storage" prefix="US$" step={0.01} />
           <NumberField {...f('fx')} label="Câmbio" prefix="R$" step={0.01} />
         </div>
+      </Group>
+
+      <Group title="Taxas do Asaas" summary={`Pix ${brl(s.feePix)} · cartão ${fmtP(s.feeC)}`}>
+        <p className="hint">Recebemos só por Pix ou cartão 1x. Tabela padrão; nos 3 primeiros meses da conta: Pix R$ 0,99 e cartão 1,99%. Confira as taxas do contrato na conta Asaas.</p>
         <div className="row2">
-          <NumberField {...f('feeC30')} label="Cartão · 30 dias" suffix="%" step={0.01} />
-          <NumberField {...f('feeC14')} label="Cartão · 14 dias" suffix="%" step={0.01} />
+          <NumberField {...f('feePix')} label="Pix recebido" prefix="R$" step={0.01} />
+          <NumberField {...f('feeC')} label="Cartão 1x" suffix="%" step={0.01} />
         </div>
         <div className="row2">
-          <NumberField {...f('feeC0')} label="Cartão · na hora" suffix="%" step={0.01} />
-          <NumberField {...f('feeC12')} label="Cartão · 12x (anual)" suffix="%" step={0.01} />
+          <NumberField {...f('feeCFix')} label="Cartão · por transação" prefix="R$" step={0.01} />
+          <NumberField {...f('feeAnt')} label="Antecipação do cartão" suffix="% a.m." step={0.01} />
         </div>
         <div className="row2">
-          <NumberField {...f('feePix')} label="Pix" suffix="%" step={0.01} />
-          <NumberField {...f('feeBol')} label="Boleto" prefix="R$" step={0.01} />
+          <NumberField {...f('nf')} label="Nota fiscal" prefix="R$" step={0.01} />
+          <NumberField {...f('notif')} label="Notificações" prefix="R$" step={0.01} />
         </div>
       </Group>
 
