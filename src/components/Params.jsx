@@ -64,14 +64,13 @@ export default function Params({ raw, s, onChange, saveState, onSave, onDiscard,
       </Group>
 
       <Group title="Taxas do Asaas" summary={`Pix ${brl(s.feePix)} · cartão ${fmtP(s.feeC)}`}>
-        <p className="hint">Recebemos só por Pix ou cartão 1x. Valores da conta da cooperativa depois da promoção. Até 10/03/2027 o cartão sai a 1,99% + R$ 0,49 e cai em 32 dias. Antecipação automática: 1,15% a.m. Pix pela tabela pública, a confirmar.</p>
+        <p className="hint">Recebemos só por Pix ou cartão 1x. Valores da conta da cooperativa depois da promoção. Até 10/03/2027 o cartão sai a 1,99% + R$ 0,49 e cai em 32 dias. Sem antecipação por enquanto. Pix pela tabela pública, a confirmar.</p>
         <div className="row2">
           <NumberField {...f('feePix')} label="Pix recebido" prefix="R$" step={0.01} />
           <NumberField {...f('feeC')} label="Cartão 1x" suffix="%" step={0.01} />
         </div>
         <div className="row2">
           <NumberField {...f('feeCFix')} label="Cartão · por transação" prefix="R$" step={0.01} />
-          <NumberField {...f('feeAnt')} label="Antecipação do cartão" suffix="% a.m." step={0.01} />
         </div>
         <div className="row2">
           <NumberField {...f('nf')} label="Nota fiscal no Asaas" prefix="R$" step={0.01} />

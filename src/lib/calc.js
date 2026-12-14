@@ -34,8 +34,9 @@ export const DEFAULTS = {
 // pct = taxa percentual; fix = taxa em reais por cobrança; ant = meses de antecipação (feeAnt ao mês)
 export const PAY = [
   { id: 'pix', label: 'Pix', client: 'Pix', fix: 'feePix' },
-  { id: 'c30', label: 'Cartão de crédito 1x · recebe em cerca de 30 dias', client: 'Cartão de crédito à vista (1x)', pct: 'feeC', fix: 'feeCFix' },
-  { id: 'c0', label: 'Cartão de crédito 1x · antecipado (2 dias úteis)', client: 'Cartão de crédito à vista (1x)', pct: 'feeC', fix: 'feeCFix', ant: 1, antKey: 'feeAnt' },
+  { id: 'c30', label: 'Cartão de crédito 1x · recebe em 32 dias', client: 'Cartão de crédito à vista (1x)', pct: 'feeC', fix: 'feeCFix' },
+  // Antecipação desligada por enquanto (14/12/2026). Para voltar, reative a forma abaixo e o campo em Params.jsx:
+  // { id: 'c0', label: 'Cartão de crédito 1x · antecipado (2 dias úteis)', client: 'Cartão de crédito à vista (1x)', pct: 'feeC', fix: 'feeCFix', ant: 1, antKey: 'feeAnt' },
 ]
 
 // Taxa de uma forma: percentual total (taxa + antecipação) e valor fixo por cobrança
