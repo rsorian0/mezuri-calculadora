@@ -21,7 +21,7 @@ export const DEFAULTS = {
   feePix: 2.15,   // R$ por Pix recebido: tabela pública (não aparece na conta; a confirmar com o suporte)
   feeC: 2.99,     // % cartão de crédito à vista, inclui assinatura (promoção até 10/03/2027: 1,99%); recebe em 32 dias
   feeCFix: 0.49,  // R$ por transação de cartão (sem promoção)
-  feeAnt: 1.25,   // % ao mês para antecipar cartão à vista (1,15% com a antecipação automática ligada)
+  feeAnt: 0,      // % ao mês de antecipação do cartão: 0 = recebe em 32 dias; no Asaas, 1,25% (1,15% com a automática) para receber em até 2 dias úteis
   nf: 0,          // R$ por nota fiscal: zero porque a nota é emitida pelo nosso sistema (no Asaas custaria R$ 0,49)
   notif: 0,       // notificações por e-mail e SMS desligadas por enquanto (se ligar: R$ 0,99 por cobrança paga)
   iss: 2,     // ISS % (definido em 12/11/2026)
@@ -34,9 +34,8 @@ export const DEFAULTS = {
 // pct = taxa percentual; fix = taxa em reais por cobrança; ant = meses de antecipação (feeAnt ao mês)
 export const PAY = [
   { id: 'pix', label: 'Pix', client: 'Pix', fix: 'feePix' },
-  { id: 'c30', label: 'Cartão de crédito 1x · recebe em 32 dias', client: 'Cartão de crédito à vista (1x)', pct: 'feeC', fix: 'feeCFix' },
-  // Antecipação desligada por enquanto (14/12/2026). Para voltar, reative a forma abaixo e o campo em Params.jsx:
-  // { id: 'c0', label: 'Cartão de crédito 1x · antecipado (2 dias úteis)', client: 'Cartão de crédito à vista (1x)', pct: 'feeC', fix: 'feeCFix', ant: 1, antKey: 'feeAnt' },
+  // Cartão: a antecipação (1 mês) só pesa se o campo feeAnt for preenchido
+  { id: 'c30', label: 'Cartão de crédito 1x', client: 'Cartão de crédito à vista (1x)', pct: 'feeC', fix: 'feeCFix', ant: 1, antKey: 'feeAnt' },
 ]
 
 // Taxa de uma forma: percentual total (taxa + antecipação) e valor fixo por cobrança

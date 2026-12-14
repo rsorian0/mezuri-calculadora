@@ -65,12 +65,14 @@ export default function Params({ raw, s, onChange, saveState, onSave, onDiscard,
 
       <Group title="Taxas do Asaas" summary={`Pix ${brl(s.feePix)} · cartão ${fmtP(s.feeC)}`}>
         <p className="hint">Taxa promocional do cartão (1,99% + R$ 0,49) válida até 10/03/2027. O cálculo usa 2,99% + R$ 0,49, valor depois dessa data.</p>
+        <p className="hint">Antecipação em 0: o cartão cai em 32 dias. Para receber em até 2 dias úteis, preencha 1,25 (ou 1,15 com a antecipação automática).</p>
         <div className="row2">
           <NumberField {...f('feePix')} label="Pix recebido" prefix="R$" step={0.01} />
           <NumberField {...f('feeC')} label="Cartão 1x" suffix="%" step={0.01} />
         </div>
         <div className="row2">
           <NumberField {...f('feeCFix')} label="Cartão · por transação" prefix="R$" step={0.01} />
+          <NumberField {...f('feeAnt')} label="Antecipação do cartão" suffix="% a.m." step={0.01} />
         </div>
         <div className="row2">
           <NumberField {...f('nf')} label="Nota fiscal no Asaas" prefix="R$" step={0.01} />
