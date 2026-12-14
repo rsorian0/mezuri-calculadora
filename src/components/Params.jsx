@@ -64,7 +64,9 @@ export default function Params({ raw, s, onChange, saveState, onSave, onDiscard,
       </Group>
 
       <Group title="Taxas do Asaas" summary={`Pix ${brl(s.feePix)} · cartão ${fmtP(s.feeC)}`}>
-        <p className="hint">Recebemos só por Pix ou cartão 1x. Valores da conta da cooperativa depois da promoção. Até 10/03/2027 o cartão sai a 1,99% + R$ 0,49 e cai em 32 dias. Sem antecipação por enquanto. Pix pela tabela pública, a confirmar.</p>
+        <p className="hint">Recebemos só por Pix ou cartão 1x, com as taxas da conta Asaas da cooperativa.</p>
+        <p className="hint"><strong>Recebimento:</strong> o cartão está configurado para cair em 32 dias após o pagamento, sem antecipação. Para receber em até 2 dias úteis, a antecipação custa +1,25% ao mês (1,15% com a antecipação automática), cerca de R$ 2,24 a mais numa mensalidade de R$ 179.</p>
+        <p className="hint"><strong>Promoção até 10/03/2027:</strong> cartão 1x a 1,99% + R$ 0,49. Depois passa a 2,99% + R$ 0,49, que é o valor usado nos campos abaixo. O Pix (R$ 2,15) vem da tabela pública e ainda precisa ser confirmado com o suporte.</p>
         <div className="row2">
           <NumberField {...f('feePix')} label="Pix recebido" prefix="R$" step={0.01} />
           <NumberField {...f('feeC')} label="Cartão 1x" suffix="%" step={0.01} />
