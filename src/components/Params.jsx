@@ -64,7 +64,7 @@ export default function Params({ raw, s, onChange, saveState, onSave, onDiscard,
       </Group>
 
       <Group title="Taxas do Asaas" summary={`Pix ${brl(s.feePix)} · cartão ${fmtP(s.feeC)}`}>
-        <p className="hint">Recebemos só por Pix ou cartão 1x. Tabela padrão; nos 3 primeiros meses da conta: Pix R$ 0,99 e cartão 1,99%. Confira as taxas do contrato na conta Asaas.</p>
+        <p className="hint">Recebemos só por Pix ou cartão 1x. Tabela padrão; nos 3 primeiros meses da conta: Pix R$ 1,08 e cartão 1,99%. Confira as taxas do contrato na conta Asaas.</p>
         <div className="row2">
           <NumberField {...f('feePix')} label="Pix recebido" prefix="R$" step={0.01} />
           <NumberField {...f('feeC')} label="Cartão 1x" suffix="%" step={0.01} />

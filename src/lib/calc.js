@@ -16,8 +16,8 @@ export const DEFAULTS = {
   fx: 5.6,    // câmbio R$ por US$
   pay: 'pix', // forma de pagamento da proposta
   mod: 'ambos', // modalidade da proposta: ambos | mensal | anual
-  // Taxas do Asaas (tabela padrão de 14/12/2026; os 3 primeiros meses têm preço promocional)
-  feePix: 1.99,   // R$ por Pix recebido (promo: R$ 0,99)
+  // Taxas do Asaas (tabela padrão conferida em 14/12/2026; os 3 primeiros meses têm preço promocional)
+  feePix: 2.15,   // R$ por Pix recebido (promo: R$ 1,08)
   feeC: 2.99,     // % cartão de crédito à vista (promo: 1,99%)
   feeCFix: 0.49,  // R$ por transação de cartão
   feeAnt: 1.25,   // % ao mês para antecipar cartão à vista
