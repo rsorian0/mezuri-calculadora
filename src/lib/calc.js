@@ -16,11 +16,12 @@ export const DEFAULTS = {
   fx: 5.6,    // câmbio R$ por US$
   pay: 'pix', // forma de pagamento da proposta
   mod: 'ambos', // modalidade da proposta: ambos | mensal | anual
-  // Taxas do Asaas (tabela padrão conferida em 14/12/2026; os 3 primeiros meses têm preço promocional)
-  feePix: 2.15,   // R$ por Pix recebido (promo: R$ 1,08)
-  feeC: 2.99,     // % cartão de crédito à vista (promo: 1,99%)
-  feeCFix: 0.49,  // R$ por transação de cartão
-  feeAnt: 1.25,   // % ao mês para antecipar cartão à vista
+  // Taxas da conta Asaas da cooperativa (Minha Conta › Taxas, conferidas em 14/12/2026).
+  // Os padrões usam os valores depois da promoção, que acaba em 10/03/2027.
+  feePix: 2.15,   // R$ por Pix recebido: tabela pública (não aparece na conta; a confirmar com o suporte)
+  feeC: 2.99,     // % cartão de crédito à vista, inclui assinatura (promoção até 10/03/2027: 1,99%); recebe em 32 dias
+  feeCFix: 0.49,  // R$ por transação de cartão (sem promoção)
+  feeAnt: 1.25,   // % ao mês para antecipar cartão à vista (1,15% com a antecipação automática ligada)
   nf: 0,          // R$ por nota fiscal: zero porque a nota é emitida pelo nosso sistema (no Asaas custaria R$ 0,49)
   notif: 0,       // notificações por e-mail e SMS desligadas por enquanto (se ligar: R$ 0,99 por cobrança paga)
   iss: 2,     // ISS % (definido em 12/11/2026)
