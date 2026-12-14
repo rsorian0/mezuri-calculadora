@@ -22,8 +22,6 @@ export const DEFAULTS = {
   feeC: 2.99,     // % cartão de crédito à vista, inclui assinatura (promoção até 10/03/2027: 1,99%); recebe em 32 dias
   feeCFix: 0.49,  // R$ por transação de cartão (sem promoção)
   feeAnt: 0,      // % ao mês de antecipação do cartão: 0 = recebe em 32 dias; no Asaas, 1,25% (1,15% com a automática) para receber em até 2 dias úteis
-  nf: 0,          // R$ por nota fiscal: zero porque a nota é emitida pelo nosso sistema (no Asaas custaria R$ 0,49)
-  notif: 0,       // notificações por e-mail e SMS desligadas por enquanto (se ligar: R$ 0,99 por cobrança paga)
   iss: 2,     // ISS % (definido em 12/11/2026)
   pis: 0.65,  // PIS % (definido em 12/11/2026)
   cofins: 3,  // COFINS % (definido em 12/11/2026)
@@ -63,7 +61,9 @@ export function normalize(raw) {
   s.payM = PAY.find((m) => m.id === raw.pay) || PAY[0]
   s.pay = s.payM.id
   s.payC = payCost(s.payM, s)
-  s.ops = s.nf + s.notif // nota fiscal + notificações, por cobrança
+  // Nota fiscal (sai pelo nosso sistema) e notificações do Asaas (desligadas) não entram no cálculo por enquanto.
+  // Se forem usadas: nota R$ 0,49, e-mail e SMS R$ 0,99, WhatsApp R$ 0,55 por cobrança.
+  s.ops = 0
   s.ux = Math.max(0, Math.round(s.ux))
   s.share = Math.max(1, Math.round(s.share))
   s.inc = Math.round(s.inc)

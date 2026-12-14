@@ -74,10 +74,6 @@ export default function Params({ raw, s, onChange, saveState, onSave, onDiscard,
           <NumberField {...f('feeCFix')} label="Cartão · por transação" prefix="R$" step={0.01} />
           <NumberField {...f('feeAnt')} label="Antecipação do cartão" suffix="% a.m." step={0.01} />
         </div>
-        <div className="row2">
-          <NumberField {...f('nf')} label="Nota fiscal no Asaas" prefix="R$" step={0.01} />
-          <NumberField {...f('notif')} label="Notificações (e-mail e SMS)" prefix="R$" step={0.01} />
-        </div>
       </Group>
 
       <Group title="Impostos sobre a venda" summary={fmtP(s.tax)}>
