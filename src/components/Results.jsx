@@ -28,7 +28,7 @@ export default function Results({ s, r }) {
           {r.annual && r.discount > 0 && <Line label={`Desconto do plano anual (${fmtP(s.disc)})`} value={brl(r.discount)} minus />}
           <Line label={`Storage (${s.gbInc + r.gb} GB)`} value={brl(r.sto)} minus />
           <Line label={`Taxa Asaas (${s.payM.label.replace(' · ', ', ')}: ${feeDesc}${r.annual ? ', cobrança anual' : ''})`} value={brl(r.fee)} minus />
-          {r.ops > 0 && <Line label={`Nota fiscal (${brl(s.nf)}) e notificações (${brl(s.notif)}) por cobrança`} value={brl(r.ops)} minus />}
+          {r.ops > 0 && <Line label={`${[s.nf > 0 && `Nota fiscal (${brl(s.nf)})`, s.notif > 0 && `Notificações (${brl(s.notif)})`].filter(Boolean).join(' e ')} por cobrança`} value={brl(r.ops)} minus />}
           <Line label={`Impostos (ISS ${fmtP(s.iss)} + PIS ${fmtP(s.pis)} + COFINS ${fmtP(s.cofins)})`} value={brl(r.tax)} minus />
           {s.coop > 0 && <Line label={`Cooperativa (${fmtP(s.coop)})`} value={brl(r.coop)} minus />}
           <Line label="Contribuição (antes do custo fixo)" value={brl(r.contrib)} className="sep" />

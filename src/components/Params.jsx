@@ -74,7 +74,7 @@ export default function Params({ raw, s, onChange, saveState, onSave, onDiscard,
           <NumberField {...f('feeAnt')} label="Antecipação do cartão" suffix="% a.m." step={0.01} />
         </div>
         <div className="row2">
-          <NumberField {...f('nf')} label="Nota fiscal" prefix="R$" step={0.01} />
+          <NumberField {...f('nf')} label="Nota fiscal no Asaas" prefix="R$" step={0.01} />
           <NumberField {...f('notif')} label="Notificações" prefix="R$" step={0.01} />
         </div>
       </Group>

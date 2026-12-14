@@ -39,7 +39,7 @@ src/
 - GB extra: preço por GB definido direto nos parâmetros (padrão US$ 0,036 por GB/mês, convertido pelo câmbio); o custo do GB (US$ 0,60 ÷ 50 GB × câmbio) aparece como referência
 - Custo fixo: domínio R$ 3 + servidor R$ 42 + e-mail R$ 112 = R$ 157/mês
 - Recebimento pelo Asaas, na conta da cooperativa (desde 14/12/2026; antes era Mercado Pago). Formas aceitas: só Pix ou cartão de crédito em 1x (sem boleto e sem parcelamento). Tabela padrão: Pix R$ 1,99 por cobrança paga; cartão 1x 2,99% + R$ 0,49; antecipação do cartão 1,25% a.m. Nos 3 primeiros meses a conta tem preço promocional (Pix R$ 0,99, cartão 1,99%). As taxas do contrato ficam na conta Asaas.
-- Cada cobrança paga também custa a nota fiscal automática (R$ 0,49) e o pacote de notificações por e-mail e SMS (R$ 0,99). No plano anual há uma cobrança por ano, então os valores fixos são divididos por 12.
+- Cada cobrança paga também custa o pacote de notificações por e-mail e SMS do Asaas (R$ 0,99). A nota fiscal é emitida pelo nosso próprio sistema, então o custo da nota no Asaas (R$ 0,49) fica zerado; o campo continua editável. No plano anual há uma cobrança por ano, então os valores fixos são divididos por 12.
 - Desconto do plano anual: 5% (editável)
 - Impostos por venda: ISS 2%, PIS 0,65% e COFINS 3% (total 5,65%)
 - Cooperativa: 5% retidos sobre cada venda (parâmetro editável)

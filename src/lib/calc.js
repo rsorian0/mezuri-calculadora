@@ -21,7 +21,7 @@ export const DEFAULTS = {
   feeC: 2.99,     // % cartão de crédito à vista (promo: 1,99%)
   feeCFix: 0.49,  // R$ por transação de cartão
   feeAnt: 1.25,   // % ao mês para antecipar cartão à vista
-  nf: 0.49,       // R$ por nota fiscal emitida automaticamente
+  nf: 0,          // R$ por nota fiscal: zero porque a nota é emitida pelo nosso sistema (no Asaas custaria R$ 0,49)
   notif: 0.99,    // R$ por cobrança paga (pacote de notificações por e-mail e SMS)
   iss: 2,     // ISS % (definido em 12/11/2026)
   pis: 0.65,  // PIS % (definido em 12/11/2026)
